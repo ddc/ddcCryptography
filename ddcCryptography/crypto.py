@@ -1,6 +1,5 @@
 import base64
 import os
-from typing import Optional, Union
 from cryptography.fernet import Fernet, InvalidToken
 
 
@@ -10,7 +9,7 @@ class Cryptography:
     _DEFAULT_KEY = "sMZo38VwRdigN78FBnHj8mETNlofL4Qhj_x5cvyxJsc="
     _ENCRYPTED_LENGTH = 100
 
-    def __init__(self, private_key: Optional[str] = None) -> None:
+    def __init__(self, private_key: str | None = None) -> None:
         try:
             self._private_key = private_key or self._DEFAULT_KEY
             self._utf8_encoding = "utf-8"
@@ -34,7 +33,7 @@ class Cryptography:
         encoded_key = base64.urlsafe_b64encode(random_bytes)
         return encoded_key.decode(self._utf8_encoding)
 
-    def encode(self, str_to_encode: Union[str, bytes]) -> str:
+    def encode(self, str_to_encode: str | bytes) -> str:
         """
         Encodes a given string or bytes
         :param str_to_encode: str or bytes

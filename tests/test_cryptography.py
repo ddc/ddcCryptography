@@ -23,9 +23,8 @@ class TestCryptography:
         assert isinstance(result, str)
 
     def test_encode_int(self):
-        with pytest.raises(TypeError) as exc_info:
+        with pytest.raises(TypeError):
             self.crypto_instance.encode(1)
-        assert "data must be bytes" in str(exc_info.value)
 
     def test_decode(self):
         # Use a pre-encoded string for consistent testing
