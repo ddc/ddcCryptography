@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PyPi](https://img.shields.io/pypi/v/ddcCryptography.svg)](https://pypi.python.org/pypi/ddcCryptography)
 [![PyPI Downloads](https://static.pepy.tech/badge/ddcCryptography)](https://pepy.tech/projects/ddcCryptography)
-[![codecov](https://codecov.io/gh/ddc/ddcCryptography/graph/badge.svg?token=Q25ZT1URLS)](https://codecov.io/gh/ddc/ddcCryptography)
+[![SonarCloud Coverage](https://img.shields.io/sonar/coverage/ddc_ddcCryptography?server=https%3A%2F%2Fsonarcloud.io&style=plastic&logo=sonarqubecloud&logoColor=white)](https://sonarcloud.io/component_measures?id=ddc_ddcCryptography&metric=coverage)
 [![CI/CD Pipeline](https://github.com/ddc/ddcCryptography/actions/workflows/workflow.yml/badge.svg)](https://github.com/ddc/ddcCryptography/actions/workflows/workflow.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ddc_ddcCryptography&metric=alert_status)](https://sonarcloud.io/dashboard?id=ddc_ddcCryptography)  
 [![Build Status](https://img.shields.io/endpoint.svg?url=https%3A//actions-badge.atrox.dev/ddc/ddcCryptography/badge?ref=main&label=build&logo=none)](https://actions-badge.atrox.dev/ddc/ddcCryptography/goto?ref=main)
@@ -40,6 +40,7 @@ pip install ddcCryptography
 
 ```python
 from ddcCryptography import Cryptography
+
 cp = Cryptography()
 cp.generate_private_key()
 ```
@@ -50,6 +51,7 @@ cp.generate_private_key()
 + Encodes a given string
 ```python
 from ddcCryptography import Cryptography
+
 str_to_encode = "test_str"
 cp = Cryptography()
 cp.encode(str_to_encode)
@@ -57,6 +59,7 @@ cp.encode(str_to_encode)
 
 ```python
 from ddcCryptography import Cryptography
+
 str_to_encode = "test_str"
 cp = Cryptography("my_private_key")
 cp.encode(str_to_encode)
@@ -68,6 +71,7 @@ cp.encode(str_to_encode)
 + Decode a given string
 ```python
 from ddcCryptography import Cryptography
+
 str_to_decode = "gAAAAABnSdKi5V81C_8FkM_I1rW_zTuyfnxCvvZPGFoAoHWwKzceue8NopSpWm-pDAp9pwAIW3xPbACuOz_6AhZOcjs3NM7miw=="
 cp = Cryptography()
 cp.decode(str_to_decode)
@@ -75,6 +79,7 @@ cp.decode(str_to_decode)
 
 ```python
 from ddcCryptography import Cryptography
+
 str_to_decode = "gAAAAABnSdKi5V81C_8FkM_I1rW_zTuyfnxCvvZPGFoAoHWwKzceue8NopSpWm-pDAp9pwAIW3xPbACuOz_6AhZOcjs3NM7miw=="
 cp = Cryptography("my_private_key")
 cp.decode(str_to_decode)
@@ -86,12 +91,12 @@ cp.decode(str_to_decode)
 
 ### Building from Source
 ```shell
-poetry build -f wheel
+uv build --wheel
 ```
 
 ### Running Tests
 ```shell
-poetry update --with test
+uv sync --all-extras --all-groups
 poe tests
 ```
 
@@ -106,5 +111,5 @@ Released under the [MIT License](LICENSE)
 If you find this project helpful, consider supporting development:
 
 - [GitHub Sponsor](https://github.com/sponsors/ddc)
-- [ko-fi](https://ko-fi.com/ddcsta)
+- [ko-fi](https://ko-fi.com/ddc)
 - [PayPal](https://www.paypal.com/ncp/payment/6G9Z78QHUD4RJ)
